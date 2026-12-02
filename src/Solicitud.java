@@ -1,0 +1,56 @@
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Solicitud {
+
+    private static int siguienteId = 1;
+
+    private int id;
+    private LocalDate fecha;
+    private String estado;
+    private int cantidad;
+
+    private List<Item_Solicitud> lineasSolicitud;
+
+    public Solicitud() {
+        this.id = siguienteId++;
+        this.fecha = LocalDate.now();
+        this.estado = "Pendiente";
+        this.cantidad = 0;
+        this.lineasSolicitud = new ArrayList<>();
+    }
+
+    public void añadirLineaSolicitud(Item item, int cantidad) {
+
+        Item_Solicitud ls = new Item_Solicitud(item, cantidad);
+
+        String nombre = item.nombre();
+
+        lineasSolicitud.add(ls);
+
+        this.cantidad += cantidad;
+
+        System.out.println("Item añadido: " + nombre);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public List<Item_Solicitud> getLineasSolicitud() {
+        return List.copyOf(lineasSolicitud);
+    }
+}
