@@ -136,7 +136,34 @@ public class PruebasSolicitud {
         otro.getSolicitudes().isEmpty(),
         "No se registran solicitudes invalidas"
 	);
+	Donacion donacion = new Donacion(
+    	500, java.time.LocalDate.now(), "Disponible"
+	);
 
+	donacion.agregarItem(
+    	catalogoPrincipal.encontrarItem(101), 5
+	);
+
+	solicitud.agregarDonacion(donacion);
+
+	verificar(
+    	solicitud.getDonaciones().contains(donacion),
+    	"Solicitud mantiene sus donaciones"
+	);
+
+	solicitud.agregarDonacion(donacion);
+
+	verificar(
+    	solicitud.getDonaciones().size() == 1,
+    	"Solicitud no duplica donaciones"
+	);
+
+	try {
+    	solicitud.agregarDonacion(null);
+    	verificar(false, "Rechazo de donacion nula");
+	} catch (IllegalArgumentException e) {
+    	verificar(true, "Rechazo de donacion nula");
+	}
 	// Comprobar que solo se consultan items del catalogo asociado
 	try {
         beneficiario.añadirItem(301, 1);

@@ -110,7 +110,11 @@ public class PruebasRutasEnvios {
         } catch (IllegalArgumentException e) {
             verificar(true, "Rechazo de ruta con tiempo negativo");
         }
-
+	verificar(
+    	rutaElegida.getTrayectoria() != null
+    	&& !rutaElegida.getTrayectoria().isBlank(),
+    	"Ruta mantiene atributo trayectoria"
+	);
         System.out.println();
         System.out.println("=== RESULTADOS ===");
         System.out.println("Aprobadas: " + aprobadas);

@@ -9,16 +9,18 @@ public class Solicitud {
     private int id;
     private LocalDate fecha;
     private String estado;
-    private int cantidad;
 
-    private List<Item_Solicitud> lineasSolicitud;
+    private final List<Item_Solicitud> lineasSolicitud;
+    private final List<Donacion> donaciones;
 
     public Solicitud() {
+
         this.id = siguienteId++;
         this.fecha = LocalDate.now();
         this.estado = "Pendiente";
-        this.cantidad = 0;
+
         this.lineasSolicitud = new ArrayList<>();
+        this.donaciones = new ArrayList<>();
     }
 
     public void añadirLineaSolicitud(Item item, int cantidad) {
@@ -28,8 +30,6 @@ public class Solicitud {
         String nombre = item.nombre();
 
         lineasSolicitud.add(ls);
-
-        this.cantidad += cantidad;
 
         System.out.println("Item añadido: " + nombre);
     }
@@ -47,10 +47,34 @@ public class Solicitud {
     }
 
     public int getCantidad() {
-        return cantidad;
+
+        int total = 0;
+
+        for (Item_Solicitud linea : lineasSolicitud) {
+            total += linea.getCantidad();
+        }
+
+        return total;
     }
 
     public List<Item_Solicitud> getLineasSolicitud() {
         return List.copyOf(lineasSolicitud);
+    }
+
+    public void agregarDonacion(Donacion donacion) {
+
+        if (donacion == null) {
+            throw new IllegalArgumentException(
+                "Donacion inexistente"
+            );
+        }
+
+        if (!donaciones.contains(donacion)) {
+            donaciones.add(donacion);
+        }
+    }
+
+    public List<Donacion> getDonaciones() {
+        return List.copyOf(donaciones);
     }
 }
