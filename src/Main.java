@@ -8,21 +8,21 @@ public class Main {
         System.out.println();
         System.out.println("=== CREACION DE SOLICITUD ===");
 
-	// Crear catalogo de items disponibles
-	Catalogo catalogo = new Catalogo();
+    // Crear catalogo de items disponibles
+    Catalogo catalogo = new Catalogo();
 
-	catalogo.agregarItem(new Item(101, "Arroz"));
-	catalogo.agregarItem(new Item(102, "Leche"));
-	catalogo.agregarItem(new Item(103, "Fideos"));
+    catalogo.agregarItem(new Item(101, "Arroz"));
+    catalogo.agregarItem(new Item(102, "Leche"));
+    catalogo.agregarItem(new Item(103, "Fideos"));
 
         // Crear beneficiario
         Beneficiario beneficiario = new Beneficiario(
-    	1,
-    	"Beneficiario de prueba",
-    	"beneficiario@ejemplo.com",
-    	"Concepcion",
-    	catalogo
-	);
+        1,
+        "Beneficiario de prueba",
+        "beneficiario@ejemplo.com",
+        "Concepcion",
+        catalogo
+    );
         // Añadir items a la solicitud
         Solicitud solicitud = beneficiario.añadirItem(101, 5);
 
@@ -49,7 +49,7 @@ public class Main {
 
         System.out.println();
         System.out.println("Cantidad total: " + solicitud.getCantidad());
-	        System.out.println();
+            System.out.println();
         System.out.println("=== PROMEDIO DE ITEMS POR DONACION ===");
 
         // Crear donaciones

@@ -17,12 +17,12 @@ public class PruebasSolicitud {
 
         Catalogo catalogoPrincipal = new Catalogo();
 
-	catalogoPrincipal.agregarItem(new Item(101, "Arroz"));
-	catalogoPrincipal.agregarItem(new Item(102, "Leche"));
+    catalogoPrincipal.agregarItem(new Item(101, "Arroz"));
+    catalogoPrincipal.agregarItem(new Item(102, "Leche"));
         Beneficiario beneficiario = new Beneficiario(
             1, "Beneficiario de prueba",
             "prueba@ejemplo.com", "Concepcion",
-	    catalogoPrincipal
+        catalogoPrincipal
         );
 
         // Prueba 1: Crear solicitud
@@ -87,7 +87,7 @@ public class PruebasSolicitud {
         // Prueba 9: No crear solicitudes vacias
         Beneficiario otro = new Beneficiario(
             2, "Otro beneficiario", "contacto", "Hualpen",
-	    catalogoPrincipal
+        catalogoPrincipal
         );
 
         try {
@@ -121,56 +121,56 @@ public class PruebasSolicitud {
             catalogo.getItems().size() == 1,
             "Catalogo no duplica items con el mismo numSerie"
         );
-	verificar(
+    verificar(
     beneficiario.getCatalogo() == catalogoPrincipal,
     "Beneficiario mantiene referencia al catalogo"
-	);
+    );
 
-	verificar(
+    verificar(
         beneficiario.getSolicitudes().size() == 1
         && beneficiario.getSolicitudes().contains(solicitud),
         "Beneficiario mantiene sus solicitudes"
-	);
+    );
 
-	verificar(
+    verificar(
         otro.getSolicitudes().isEmpty(),
         "No se registran solicitudes invalidas"
-	);
-	Donacion donacion = new Donacion(
-    	500, java.time.LocalDate.now(), "Disponible"
-	);
+    );
+    Donacion donacion = new Donacion(
+        500, java.time.LocalDate.now(), "Disponible"
+    );
 
-	donacion.agregarItem(
-    	catalogoPrincipal.encontrarItem(101), 5
-	);
+    donacion.agregarItem(
+        catalogoPrincipal.encontrarItem(101), 5
+    );
 
-	solicitud.agregarDonacion(donacion);
+    solicitud.agregarDonacion(donacion);
 
-	verificar(
-    	solicitud.getDonaciones().contains(donacion),
-    	"Solicitud mantiene sus donaciones"
-	);
+    verificar(
+        solicitud.getDonaciones().contains(donacion),
+        "Solicitud mantiene sus donaciones"
+    );
 
-	solicitud.agregarDonacion(donacion);
+    solicitud.agregarDonacion(donacion);
 
-	verificar(
-    	solicitud.getDonaciones().size() == 1,
-    	"Solicitud no duplica donaciones"
-	);
+    verificar(
+        solicitud.getDonaciones().size() == 1,
+        "Solicitud no duplica donaciones"
+    );
 
-	try {
-    	solicitud.agregarDonacion(null);
-    	verificar(false, "Rechazo de donacion nula");
-	} catch (IllegalArgumentException e) {
-    	verificar(true, "Rechazo de donacion nula");
-	}
-	// Comprobar que solo se consultan items del catalogo asociado
-	try {
+    try {
+        solicitud.agregarDonacion(null);
+        verificar(false, "Rechazo de donacion nula");
+    } catch (IllegalArgumentException e) {
+        verificar(true, "Rechazo de donacion nula");
+    }
+    // Comprobar que solo se consultan items del catalogo asociado
+    try {
         beneficiario.añadirItem(301, 1);
         verificar(false, "Beneficiario utiliza exclusivamente su catalogo");
-	} catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException e) {
         verificar(true, "Beneficiario utiliza exclusivamente su catalogo");
-	}
+    }
         System.out.println();
         System.out.println("=== RESULTADOS ===");
         System.out.println("Aprobadas: " + aprobadas);

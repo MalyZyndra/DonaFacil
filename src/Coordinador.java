@@ -23,10 +23,15 @@ public class Coordinador extends Usuario {
     }
 
     public void registrarZona(Zona zona) {
-        if (zona == null) {
-            throw new IllegalArgumentException("La zona no puede ser nula");
-        }
+    if (zona == null) {
+        throw new IllegalArgumentException(
+            "La zona no puede ser nula"
+        );
+    }
+
+    if (!zonasDisponibles.contains(zona)) {
         zonasDisponibles.add(zona);
+    }
     }
 
     public List<Zona> verZonas() {
@@ -34,10 +39,17 @@ public class Coordinador extends Usuario {
     }
 
     public void seleccionarZona(Zona zona) {
-        if (zona == null || !zonasDisponibles.contains(zona)) {
-            throw new IllegalArgumentException("Zona no registrada o invalida");
-        }
-        this.zonaSeleccionada = zona;
+    if (zona == null || !zonasDisponibles.contains(zona)) {
+        throw new IllegalArgumentException(
+            "Zona no registrada o invalida"
+        );
+    }
+
+    if (this.zonaSeleccionada != zona) {
+        this.rutaSeleccionada = null;
+    }
+
+    this.zonaSeleccionada = zona;
     }
 
     public Zona getZonaSeleccionada() {
@@ -76,10 +88,19 @@ public class Coordinador extends Usuario {
     }
 
     public void seleccionarRuta(Ruta ruta) {
-        if (ruta == null) {
-            throw new IllegalArgumentException("La ruta no puede ser nula");
-        }
-        this.rutaSeleccionada = ruta;
+    if (zonaSeleccionada == null) {
+        throw new IllegalStateException(
+            "Debe seleccionar una zona primero"
+        );
+    }
+
+    if (ruta == null || ruta.getZona() != zonaSeleccionada) {
+        throw new IllegalArgumentException(
+            "Ruta incompatible con la zona seleccionada"
+        );
+    }
+
+    this.rutaSeleccionada = ruta;
     }
 
     public Ruta getRutaSeleccionada() {
@@ -87,16 +108,38 @@ public class Coordinador extends Usuario {
     }
 
     public void coordinarEnvio(Envio envio) {
-        if (envio == null) {
-            throw new IllegalArgumentException("El envio no puede ser nulo");
-        }
-        if (zonaSeleccionada != null) {
-            envio.setZona(zonaSeleccionada);
-        }
-        if (rutaSeleccionada != null) {
-            envio.setRuta(rutaSeleccionada);
-        }
-        enviosCoordinados.add(envio);
+    if (envio == null) {
+        throw new IllegalArgumentException(
+            "El envio no puede ser nulo"
+        );
+    }
+
+    if (zonaSeleccionada == null || rutaSeleccionada == null) {
+        throw new IllegalStateException(
+            "Debe seleccionar una zona y una ruta"
+        );
+    }
+
+    if (rutaSeleccionada.getZona() != zonaSeleccionada) {
+        throw new IllegalStateException(
+            "La ruta no corresponde a la zona"
+        );
+    }
+
+    if (enviosCoordinados.contains(envio)) {
+        return;
+    }
+
+    if (envio.getDonaciones().isEmpty()) {
+        throw new IllegalArgumentException(
+            "El envio debe contener al menos una donacion"
+        );
+    }
+
+    envio.setZona(zonaSeleccionada);
+    envio.setRuta(rutaSeleccionada);
+
+    enviosCoordinados.add(envio);
     }
 
     public List<Envio> getEnviosCoordinados() {

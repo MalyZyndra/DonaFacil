@@ -110,11 +110,69 @@ public class PruebasRutasEnvios {
         } catch (IllegalArgumentException e) {
             verificar(true, "Rechazo de ruta con tiempo negativo");
         }
-	verificar(
-    	rutaElegida.getTrayectoria() != null
-    	&& !rutaElegida.getTrayectoria().isBlank(),
-    	"Ruta mantiene atributo trayectoria"
-	);
+    verificar(
+        rutaElegida.getTrayectoria() != null
+        && !rutaElegida.getTrayectoria().isBlank(),
+        "Ruta mantiene atributo trayectoria"
+    );
+    // Evitar duplicacion de zonas
+    coordinador.registrarZona(zonaCentro);
+
+    verificar(
+        coordinador.verZonas().size() == 1,
+        "No se duplican zonas"
+    );
+
+    // Evitar duplicacion de donaciones
+    envio.agregarDonacion(donacion);
+
+    verificar(
+        envio.getDonaciones().size() == 1,
+        "No se duplican donaciones en un envio"
+    );
+
+    // Evitar duplicacion de envios
+    coordinador.coordinarEnvio(envio);
+
+    verificar(
+        coordinador.getEnviosCoordinados().size() == 1,
+        "No se duplican envios coordinados"
+    );
+
+    // Rechazar envios vacios
+    try {
+        coordinador.coordinarEnvio(
+        new Envio(5002, "Programado", LocalDate.now())
+        );
+        verificar(false, "Rechazo de envio vacio");
+    } catch (IllegalArgumentException e) {
+        verificar(true, "Rechazo de envio vacio");
+    }
+
+    // Cambiar zona
+    coordinador.registrarZona(zonaNoRegistrada);
+    coordinador.seleccionarZona(zonaNoRegistrada);
+
+    verificar(
+        coordinador.getRutaSeleccionada() == null,
+        "Cambiar zona invalida la ruta anterior"
+    );
+
+    // Rechazar ruta de otra zona
+    try {
+       coordinador.seleccionarRuta(rutaElegida);
+       verificar(false, "Rechazo de ruta de otra zona");
+    } catch (IllegalArgumentException e) {
+        verificar(true, "Rechazo de ruta de otra zona");
+    }
+
+    // Rechazar envio sin ruta
+    try {
+        coordinador.coordinarEnvio(envio);
+        verificar(false, "Rechazo de envio sin ruta");
+    } catch (IllegalStateException e) {
+       verificar(true, "Rechazo de envio sin ruta");
+    }
         System.out.println();
         System.out.println("=== RESULTADOS ===");
         System.out.println("Aprobadas: " + aprobadas);

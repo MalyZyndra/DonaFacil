@@ -52,10 +52,15 @@ public class Envio {
     }
 
     public void agregarDonacion(Donacion donacion) {
-        if (donacion == null) {
-            throw new IllegalArgumentException("La donacion no puede ser nula");
-        }
+    if (donacion == null) {
+        throw new IllegalArgumentException(
+            "La donacion no puede ser nula"
+        );
+    }
+
+    if (!donaciones.contains(donacion)) {
         donaciones.add(donacion);
+    }
     }
 
     public List<Donacion> getDonaciones() {
