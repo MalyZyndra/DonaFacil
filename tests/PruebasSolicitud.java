@@ -98,6 +98,27 @@ public class PruebasSolicitud {
             "No se crean solicitudes vacias"
         );
 
+        // Pruebas de Catalogo
+        Catalogo catalogo = new Catalogo();
+        Item pan = new Item(301, "Pan");
+        catalogo.agregarItem(pan);
+        catalogo.agregarItem(new Item(301, "Pan duplicado"));
+
+        verificar(
+            catalogo.encontrarItem(301) == pan,
+            "Catalogo encuentra item por numSerie"
+        );
+
+        verificar(
+            catalogo.encontrarItem(999) == null,
+            "Catalogo retorna null si numSerie no existe"
+        );
+
+        verificar(
+            catalogo.getItems().size() == 1,
+            "Catalogo no duplica items con el mismo numSerie"
+        );
+
         System.out.println();
         System.out.println("=== RESULTADOS ===");
         System.out.println("Aprobadas: " + aprobadas);

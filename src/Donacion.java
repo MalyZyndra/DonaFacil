@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Donacion {
@@ -9,7 +10,7 @@ public class Donacion {
     private String estado;
     private int cantidad;
 
-    private List<Item> items = new ArrayList<>();
+    private final List<Item> items = new ArrayList<>();
 
     public Donacion(int codigoDonacion, LocalDate fecha,
                     String estado, int cantidad) {
@@ -36,11 +37,26 @@ public class Donacion {
         return cantidad;
     }
 
+    public List<Item> getItems() {
+        return Collections.unmodifiableList(items);
+    }
+
     public void agregarItem(Item item) {
+        if (item == null) {
+            throw new IllegalArgumentException("El item no puede ser nulo");
+        }
         items.add(item);
     }
 
-    public int cantidadItemsdonacion() {
+    public int totalItems() {
         return items.size();
+    }
+
+    public int cantidadItemsDonacion() {
+        return totalItems();
+    }
+
+    public int cantidadItemsdonacion() {
+        return totalItems();
     }
 }

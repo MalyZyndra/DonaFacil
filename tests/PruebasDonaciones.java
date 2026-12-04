@@ -84,6 +84,31 @@ public class PruebasDonaciones {
             "Promedio con tres donaciones"
         );
 
+        // Pruebas de Donador.promedioItems()
+        Donador donador = new Donador(
+            1, "Donador de prueba", "donador@ejemplo.com", "Concepcion"
+        );
+
+        verificar(
+            donador.promedioItems() == 0.0,
+            "Donador sin donaciones tiene promedio 0.0"
+        );
+
+        donador.agregarDonacion(d1);
+
+        verificar(
+            donador.promedioItems() == 2.0,
+            "Donador con una donacion tiene promedio 2.0"
+        );
+
+        donador.agregarDonacion(d2);
+        donador.agregarDonacion(d3);
+
+        verificar(
+            donador.promedioItems() == 2.0,
+            "Donador con tres donaciones tiene promedio 2.0"
+        );
+
         System.out.println();
         System.out.println("Aprobadas: " + aprobadas);
         System.out.println("Fallidas: " + fallidas);
