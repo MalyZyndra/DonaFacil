@@ -15,12 +15,14 @@ public class PruebasSolicitud {
 
     public static void main(String[] args) {
 
-        new Item(101, "Arroz");
-        new Item(102, "Leche");
+        Catalogo catalogoPrincipal = new Catalogo();
 
+	catalogoPrincipal.agregarItem(new Item(101, "Arroz"));
+	catalogoPrincipal.agregarItem(new Item(102, "Leche"));
         Beneficiario beneficiario = new Beneficiario(
             1, "Beneficiario de prueba",
-            "prueba@ejemplo.com", "Concepcion"
+            "prueba@ejemplo.com", "Concepcion",
+	    catalogoPrincipal
         );
 
         // Prueba 1: Crear solicitud
@@ -84,7 +86,8 @@ public class PruebasSolicitud {
 
         // Prueba 9: No crear solicitudes vacias
         Beneficiario otro = new Beneficiario(
-            2, "Otro beneficiario", "contacto", "Hualpen"
+            2, "Otro beneficiario", "contacto", "Hualpen",
+	    catalogoPrincipal
         );
 
         try {
@@ -118,7 +121,29 @@ public class PruebasSolicitud {
             catalogo.getItems().size() == 1,
             "Catalogo no duplica items con el mismo numSerie"
         );
+	verificar(
+    beneficiario.getCatalogo() == catalogoPrincipal,
+    "Beneficiario mantiene referencia al catalogo"
+	);
 
+	verificar(
+        beneficiario.getSolicitudes().size() == 1
+        && beneficiario.getSolicitudes().contains(solicitud),
+        "Beneficiario mantiene sus solicitudes"
+	);
+
+	verificar(
+        otro.getSolicitudes().isEmpty(),
+        "No se registran solicitudes invalidas"
+	);
+
+	// Comprobar que solo se consultan items del catalogo asociado
+	try {
+        beneficiario.añadirItem(301, 1);
+        verificar(false, "Beneficiario utiliza exclusivamente su catalogo");
+	} catch (IllegalArgumentException e) {
+        verificar(true, "Beneficiario utiliza exclusivamente su catalogo");
+	}
         System.out.println();
         System.out.println("=== RESULTADOS ===");
         System.out.println("Aprobadas: " + aprobadas);

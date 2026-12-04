@@ -8,19 +8,21 @@ public class Main {
         System.out.println();
         System.out.println("=== CREACION DE SOLICITUD ===");
 
-        // Crear items disponibles
-        new Item(101, "Arroz");
-        new Item(102, "Leche");
-        new Item(103, "Fideos");
+	// Crear catalogo de items disponibles
+	Catalogo catalogo = new Catalogo();
+
+	catalogo.agregarItem(new Item(101, "Arroz"));
+	catalogo.agregarItem(new Item(102, "Leche"));
+	catalogo.agregarItem(new Item(103, "Fideos"));
 
         // Crear beneficiario
         Beneficiario beneficiario = new Beneficiario(
-            1,
-            "Beneficiario de prueba",
-            "beneficiario@ejemplo.com",
-            "Concepcion"
-        );
-
+    	1,
+    	"Beneficiario de prueba",
+    	"beneficiario@ejemplo.com",
+    	"Concepcion",
+    	catalogo
+	);
         // Añadir items a la solicitud
         Solicitud solicitud = beneficiario.añadirItem(101, 5);
 
@@ -64,14 +66,14 @@ public class Main {
         );
 
         // Asociar items a las donaciones
-        donacion1.agregarItem(Item.encontrarItem(101));
-        donacion1.agregarItem(Item.encontrarItem(102));
+        donacion1.agregarItem(catalogo.encontrarItem(101));
+        donacion1.agregarItem(catalogo.encontrarItem(102));
 
-        donacion2.agregarItem(Item.encontrarItem(101));
-        donacion2.agregarItem(Item.encontrarItem(102));
-        donacion2.agregarItem(Item.encontrarItem(103));
+        donacion2.agregarItem(catalogo.encontrarItem(101));
+        donacion2.agregarItem(catalogo.encontrarItem(102));
+        donacion2.agregarItem(catalogo.encontrarItem(103));
 
-        donacion3.agregarItem(Item.encontrarItem(103));
+        donacion3.agregarItem(catalogo.encontrarItem(103));
 
         // Crear manejador de donaciones
         ManejadorDonaciones manejador = new ManejadorDonaciones();

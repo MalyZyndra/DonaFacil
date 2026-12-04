@@ -1,12 +1,22 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 public class Beneficiario extends Usuario {
 
     private String direccion;
+    private final Catalogo catalogo;
+    private final List<Solicitud> solicitudes;
     private Solicitud solicitud;
 
     public Beneficiario(int id, String nombre, String contacto,
-                        String direccion) {
+                        String direccion, Catalogo catalogo) {
+
         super(id, nombre, contacto);
+
         this.direccion = direccion;
+        this.catalogo = Objects.requireNonNull(catalogo);
+        this.solicitudes = new ArrayList<>();
         this.solicitud = null;
     }
 
@@ -14,9 +24,13 @@ public class Beneficiario extends Usuario {
         return direccion;
     }
 
+    public Catalogo getCatalogo() {
+        return catalogo;
+    }
+
     public Solicitud añadirItem(int numSerie, int cantidad) {
 
-        Item item = Item.encontrarItem(numSerie);
+        Item item = catalogo.encontrarItem(numSerie);
 
         if (item == null) {
             throw new IllegalArgumentException("Item no encontrado");
@@ -28,6 +42,7 @@ public class Beneficiario extends Usuario {
 
         if (solicitud == null) {
             solicitud = new Solicitud();
+            solicitudes.add(solicitud);
         }
 
         solicitud.añadirLineaSolicitud(item, cantidad);
@@ -37,5 +52,9 @@ public class Beneficiario extends Usuario {
 
     public Solicitud getSolicitud() {
         return solicitud;
+    }
+
+    public List<Solicitud> getSolicitudes() {
+        return List.copyOf(solicitudes);
     }
 }
