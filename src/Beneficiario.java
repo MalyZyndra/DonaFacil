@@ -28,7 +28,7 @@ public class Beneficiario extends Usuario {
         return catalogo;
     }
 
-    public Solicitud añadirItem(int numSerie, int cantidad) {
+    public string anadirItem(int numSerie, int cantidad) {
 
         Item item = catalogo.encontrarItem(numSerie);
 
@@ -45,9 +45,9 @@ public class Beneficiario extends Usuario {
             solicitudes.add(solicitud);
         }
 
-        solicitud.añadirLineaSolicitud(item, cantidad);
+        solicitud.anadirLineaSolicitud(item, cantidad);
 
-        return solicitud;
+        return item.nombre();
     }
 
     public Solicitud getSolicitud() {
