@@ -79,7 +79,7 @@ public class PruebasRutasEnvios {
         );
 
         // Prueba 6: coordinar envio asignando zona, ruta y donaciones
-        Donacion donacion = new Donacion(10, LocalDate.now(), "Disponible", 2);
+        Donacion donacion = new Donacion(10, LocalDate.now(), "Disponible");
         donacion.agregarItem(new Item(401, "Aceite"));
         donacion.agregarItem(new Item(402, "Azucar"));
 

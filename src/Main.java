@@ -54,15 +54,15 @@ public class Main {
 
         // Crear donaciones
         Donacion donacion1 = new Donacion(
-            1, LocalDate.now(), "Disponible", 2
+            1, LocalDate.now(), "Disponible"
         );
 
         Donacion donacion2 = new Donacion(
-            2, LocalDate.now(), "Disponible", 3
+            2, LocalDate.now(), "Disponible"
         );
 
         Donacion donacion3 = new Donacion(
-            3, LocalDate.now(), "Disponible", 1
+            3, LocalDate.now(), "Disponible"
         );
 
         // Asociar items a las donaciones
@@ -75,25 +75,25 @@ public class Main {
 
         donacion3.agregarItem(catalogo.encontrarItem(103));
 
-        // Crear manejador de donaciones
-        ManejadorDonaciones manejador = new ManejadorDonaciones();
+        // Crear donador
+        Donador donador = new Donador(2, "Donador de prueba", "donador@ejemplo.com", "Concepcion");
 
-        manejador.agregarDonacion(donacion1);
-        manejador.agregarDonacion(donacion2);
-        manejador.agregarDonacion(donacion3);
+        donador.agregarDonacion(donacion1);
+        donador.agregarDonacion(donacion2);
+        donador.agregarDonacion(donacion3);
 
         // Mostrar cantidad de items por donacion
         System.out.println("Donacion 1: "
-            + donacion1.cantidadItemsdonacion() + " items");
+            + donacion1.cantidadItemsDonacion() + " items");
 
         System.out.println("Donacion 2: "
-            + donacion2.cantidadItemsdonacion() + " items");
+            + donacion2.cantidadItemsDonacion() + " items");
 
         System.out.println("Donacion 3: "
-            + donacion3.cantidadItemsdonacion() + " items");
+            + donacion3.cantidadItemsDonacion() + " items");
 
         // Calcular y mostrar promedio
         System.out.println("Promedio de items: "
-            + manejador.promedioItems());
+            + donador.promedioItems());
     }
 }
