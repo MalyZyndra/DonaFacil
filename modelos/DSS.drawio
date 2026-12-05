@@ -1,0 +1,136 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="83z-b9Ikb56dbyAc1Zhv">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-3" edge="1" parent="1" source="uyP3xwPBPaS4vSKjLOSQ-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;dashed=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" x="-0.3726" as="geometry">
+            <mxPoint x="115" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value=":Coordinador" vertex="1">
+          <mxGeometry height="60" width="30" x="100" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-4" edge="1" parent="1" source="uyP3xwPBPaS4vSKjLOSQ-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;dashed=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font size=&quot;3&quot;&gt;&lt;u&gt;:Sistema&lt;/u&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="390" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-5" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="224" as="sourcePoint" />
+            <mxPoint x="450" y="224" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-3" connectable="0" parent="uyP3xwPBPaS4vSKjLOSQ-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="verRutas()" vertex="1">
+          <mxGeometry relative="1" x="-0.2598" y="-3" as="geometry">
+            <mxPoint x="38" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-6" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="264" as="sourcePoint" />
+            <mxPoint x="120" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-4" connectable="0" parent="uyP3xwPBPaS4vSKjLOSQ-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="zonas de distribucion registradas" vertex="1">
+          <mxGeometry relative="1" x="0.1553" y="2" as="geometry">
+            <mxPoint x="11" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-7" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="304" as="sourcePoint" />
+            <mxPoint x="450" y="304" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-8" connectable="0" parent="uyP3xwPBPaS4vSKjLOSQ-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="seleccionarZona(zona)" vertex="1">
+          <mxGeometry relative="1" x="-0.0456" as="geometry">
+            <mxPoint x="3" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uyP3xwPBPaS4vSKjLOSQ-10" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="120" y="580" as="sourcePoint" />
+            <mxPoint x="450" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-10" connectable="0" parent="uyP3xwPBPaS4vSKjLOSQ-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="seleccionarRuta(ruta)" vertex="1">
+          <mxGeometry relative="1" x="-0.1344" y="1" as="geometry">
+            <mxPoint x="17" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-5" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="620" as="sourcePoint" />
+            <mxPoint x="120" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-11" connectable="0" parent="oNB4Nj29krRvYUHGIVtF-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Ok" vertex="1">
+          <mxGeometry relative="1" x="0.0061" y="4" as="geometry">
+            <mxPoint x="-4" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-13" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value=":Servicio de geolocalización" vertex="1">
+          <mxGeometry height="60" width="30" x="650" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-18" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;dashed=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="664.5" y="184" as="sourcePoint" />
+            <mxPoint x="664.5" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-22" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="360" as="sourcePoint" />
+            <mxPoint x="660" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-23" connectable="0" parent="oNB4Nj29krRvYUHGIVtF-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="solicitarPuntosCoordenadas(zona)" vertex="1">
+          <mxGeometry relative="1" x="0.4952" y="8" as="geometry">
+            <mxPoint x="-47" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-24" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="660" y="410" as="sourcePoint" />
+            <mxPoint x="450" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-25" connectable="0" parent="oNB4Nj29krRvYUHGIVtF-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="puntos de coordenadas de donantes" vertex="1">
+          <mxGeometry relative="1" x="-0.3333" y="4" as="geometry">
+            <mxPoint x="-30" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-32" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;dashed=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="550" as="sourcePoint" />
+            <mxPoint x="120" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-35" connectable="0" parent="oNB4Nj29krRvYUHGIVtF-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="rutas calculadas" vertex="1">
+          <mxGeometry relative="1" x="-0.0202" y="2" as="geometry">
+            <mxPoint x="-8" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-38" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.4545" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="470" />
+              <mxPoint x="530" y="530" />
+            </Array>
+            <mxPoint x="450" y="470" as="sourcePoint" />
+            <mxPoint x="450" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oNB4Nj29krRvYUHGIVtF-39" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="calcularRutas()" vertex="1">
+          <mxGeometry height="30" width="60" x="470" y="440" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
