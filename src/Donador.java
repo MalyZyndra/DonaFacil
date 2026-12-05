@@ -4,7 +4,6 @@ import java.util.List;
 public class Donador extends Usuario {
 
     private String direccion;
-    private List<Item> items = new ArrayList<>();
     private List<Donacion> donaciones = new ArrayList<>();
 
     public double promedioItems() {
