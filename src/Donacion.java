@@ -7,66 +7,8 @@ public class Donacion {
     private int codigoDonacion;
     private LocalDate fecha;
     private String estado;
-    private Donador donador;
 
-    private final List<Item_Donacion> lineasDonacion;
-    private final List<Item> items;
-
-    public Donacion(int codigoDonacion, LocalDate fecha,
-                    String estado) {
-
-        this.codigoDonacion = codigoDonacion;
-        this.fecha = fecha;
-        this.estado = estado;
-        this.lineasDonacion = new ArrayList<>();
-        this.items = new ArrayList<>();
-    }
-
-    public int getCodigoDonacion() {
-        return codigoDonacion;
-    }
-
-    public LocalDate getFecha() {
-        return fecha;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-
-    public int getCantidad() {
-
-        int total = 0;
-
-        for (Item_Donacion linea : lineasDonacion) {
-            total += linea.getCantidad();
-        }
-
-        return total;
-    }
-
-    public void agregarItem(Item item, int cantidad) {
-        lineasDonacion.add(new Item_Donacion(item, cantidad));
-    }
-
-    public void agregarItem(Item item) {
-        agregarItem(item, 1);
-    }
-
-    public List<Item_Donacion> getLineasDonacion() {
-        return List.copyOf(lineasDonacion);
-    }
-
-    public List<Item> getItems() {
-
-        List<Item> items = new ArrayList<>();
-
-        for (Item_Donacion linea : lineasDonacion) {
-            items.add(linea.getItem());
-        }
-
-        return List.copyOf(items);
-    }
+    private List<Item_Donacion> lineasDonacion = new ArrayList<>();
 
     public int cantidadItemsDonacion() {
         return lineasDonacion.size();
