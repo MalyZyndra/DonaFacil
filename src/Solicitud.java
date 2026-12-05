@@ -22,6 +22,7 @@ public class Solicitud {
 
         this.lineasSolicitud = new ArrayList<>();
         this.donaciones = new ArrayList<>();
+        this.items = new ArrayList<>();
     }
 
     public String anadirLineaSolicitud(Item item, int cantidad) {
