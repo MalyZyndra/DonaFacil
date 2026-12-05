@@ -9,7 +9,6 @@ public class Solicitud {
     private String estado;
 
     private List<Item_Solicitud> lineasSolicitud;
-    private List<Donacion> donaciones = new ArrayList<>();
     private List<Item> items = new ArrayList<>();
 
     public Solicitud() {
