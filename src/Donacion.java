@@ -7,6 +7,7 @@ public class Donacion {
     private int codigoDonacion;
     private LocalDate fecha;
     private String estado;
+    private Donador donador;
 
     private final List<Item_Donacion> lineasDonacion;
     private final List<Item> items;
