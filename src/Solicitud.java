@@ -12,6 +12,7 @@ public class Solicitud {
 
     private final List<Item_Solicitud> lineasSolicitud;
     private final List<Donacion> donaciones;
+    private final List<Item> items;
 
     public Solicitud() {
 
