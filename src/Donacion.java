@@ -9,6 +9,7 @@ public class Donacion {
     private String estado;
 
     private final List<Item_Donacion> lineasDonacion;
+    private final List<Item> items;
 
     public Donacion(int codigoDonacion, LocalDate fecha,
                     String estado) {
@@ -17,6 +18,7 @@ public class Donacion {
         this.fecha = fecha;
         this.estado = estado;
         this.lineasDonacion = new ArrayList<>();
+        this.items = new ArrayList<>();
     }
 
     public int getCodigoDonacion() {
