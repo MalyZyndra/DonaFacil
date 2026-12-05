@@ -3,16 +3,9 @@ public class Ruta {
     private String trayectoria;
     private double tiempoEstimado;
     private double distancia;
-    private Zona zona;
 
     public Ruta(String trayectoria, double tiempoEstimado,
                 double distancia) {
-
-        this(trayectoria, tiempoEstimado, distancia, null);
-    }
-
-    public Ruta(String trayectoria, double tiempoEstimado,
-                double distancia, Zona zona) {
 
         if (tiempoEstimado < 0) {
             throw new IllegalArgumentException(
@@ -29,14 +22,9 @@ public class Ruta {
         this.trayectoria = trayectoria;
         this.tiempoEstimado = tiempoEstimado;
         this.distancia = distancia;
-        this.zona = zona;
     }
 
     public String getTrayectoria() {
-        return trayectoria;
-    }
-
-    public String getCoord() {
         return trayectoria;
     }
 
@@ -46,13 +34,5 @@ public class Ruta {
 
     public double getDistancia() {
         return distancia;
-    }
-
-    public Zona getZona() {
-        return zona;
-    }
-
-    public void setZona(Zona zona) {
-        this.zona = zona;
     }
 }

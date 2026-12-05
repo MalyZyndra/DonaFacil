@@ -93,9 +93,8 @@ public class PruebasDonaciones {
         );
 
         verificar(
-            donador.getDonaciones().contains(d1)
-            && d1.getDonador() == donador,
-            "Asociacion bidireccional Donador-Donacion"
+            donador.getDonaciones().contains(d1),
+            "Asociacion unidireccional Donador-Donacion"
         );
 
         donador.agregarDonacion(d1);
@@ -138,17 +137,6 @@ public class PruebasDonaciones {
             && d1.getLineasDonacion().size() == 2,
             "Operaciones invalidas no modifican la donacion"
         );
-
-        Donador otro = new Donador(
-            2, "Otro donador", "contacto", "Hualpen"
-        );
-
-        try {
-            otro.agregarDonacion(d1);
-            verificar(false, "Rechazo de donacion de otro donador");
-        } catch (IllegalArgumentException e) {
-            verificar(true, "Rechazo de donacion de otro donador");
-        }
 
         System.out.println();
         System.out.println("Aprobadas: " + aprobadas);

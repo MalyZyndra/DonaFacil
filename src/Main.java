@@ -4,96 +4,100 @@ public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("=== DONAFACIL ===");
-        System.out.println();
+        // Crear catalogo e items
+        Catalogo catalogo = new Catalogo();
+
+        Item arroz = new Item(101, "Arroz");
+        Item leche = new Item(102, "Leche");
+        Item fideos = new Item(103, "Fideos");
+
+        catalogo.agregarItem(arroz);
+        catalogo.agregarItem(leche);
+        catalogo.agregarItem(fideos);
+
+        // Demostracion 1: Creacion de solicitud
         System.out.println("=== CREACION DE SOLICITUD ===");
 
-    // Crear catalogo de items disponibles
-    Catalogo catalogo = new Catalogo();
-
-    catalogo.agregarItem(new Item(101, "Arroz"));
-    catalogo.agregarItem(new Item(102, "Leche"));
-    catalogo.agregarItem(new Item(103, "Fideos"));
-
-        // Crear beneficiario
         Beneficiario beneficiario = new Beneficiario(
-        1,
-        "Beneficiario de prueba",
-        "beneficiario@ejemplo.com",
-        "Concepcion",
-        catalogo
-    );
-        // Añadir items a la solicitud
-        Solicitud solicitud = beneficiario.añadirItem(101, 5);
+            1, "Juan", "juan@correo.cl",
+            "Concepcion", catalogo
+        );
 
-        beneficiario.añadirItem(102, 3);
-        beneficiario.añadirItem(103, 2);
+        System.out.println(
+            "Item añadido: " + beneficiario.anadirItem(101, 5)
+        );
 
-        // Mostrar informacion de la solicitud
-        System.out.println();
+        System.out.println(
+            "Item añadido: " + beneficiario.anadirItem(102, 3)
+        );
+
+        System.out.println(
+            "Item añadido: " + beneficiario.anadirItem(103, 2)
+        );
+
+        Solicitud solicitud = beneficiario.getSolicitud();
+
         System.out.println("Beneficiario: " + beneficiario.getNombre());
-        System.out.println("ID solicitud: " + solicitud.getId());
+        System.out.println("Solicitud ID: " + solicitud.getId());
         System.out.println("Fecha: " + solicitud.getFecha());
         System.out.println("Estado: " + solicitud.getEstado());
 
-        System.out.println();
-        System.out.println("Items solicitados:");
+        System.out.println("\nItems solicitados:");
 
         for (Item_Solicitud linea : solicitud.getLineasSolicitud()) {
-
             System.out.println(
-                "- " + linea.getItem().nombre()
-                + ": " + linea.getCantidad() + " unidades"
+                linea.getItem().nombre() + ": " + linea.getCantidad()
             );
         }
 
-        System.out.println();
-        System.out.println("Cantidad total: " + solicitud.getCantidad());
-            System.out.println();
-        System.out.println("=== PROMEDIO DE ITEMS POR DONACION ===");
-
-        // Crear donaciones
-        Donacion donacion1 = new Donacion(
-            1, LocalDate.now(), "Disponible"
+        System.out.println(
+            "Cantidad total: " + solicitud.getCantidad()
         );
 
-        Donacion donacion2 = new Donacion(
-            2, LocalDate.now(), "Disponible"
+        // Demostracion 2: Promedio de items
+        System.out.println("\n=== PROMEDIO DE ITEMS POR DONACION ===");
+
+        Donador donador = new Donador(
+            2, "Pedro", "pedro@correo.cl", "Concepcion"
         );
 
-        Donacion donacion3 = new Donacion(
-            3, LocalDate.now(), "Disponible"
+        Donacion d1 = new Donacion(
+            1, LocalDate.now(), "Registrada"
         );
 
-        // Asociar items a las donaciones
-        donacion1.agregarItem(catalogo.encontrarItem(101));
-        donacion1.agregarItem(catalogo.encontrarItem(102));
+        Donacion d2 = new Donacion(
+            2, LocalDate.now(), "Registrada"
+        );
 
-        donacion2.agregarItem(catalogo.encontrarItem(101));
-        donacion2.agregarItem(catalogo.encontrarItem(102));
-        donacion2.agregarItem(catalogo.encontrarItem(103));
+        Donacion d3 = new Donacion(
+            3, LocalDate.now(), "Registrada"
+        );
 
-        donacion3.agregarItem(catalogo.encontrarItem(103));
+        d1.agregarItem(arroz);
+        d1.agregarItem(leche);
 
-        // Crear donador
-        Donador donador = new Donador(2, "Donador de prueba", "donador@ejemplo.com", "Concepcion");
+        d2.agregarItem(arroz);
+        d2.agregarItem(leche);
+        d2.agregarItem(fideos);
 
-        donador.agregarDonacion(donacion1);
-        donador.agregarDonacion(donacion2);
-        donador.agregarDonacion(donacion3);
+        d3.agregarItem(fideos);
 
-        // Mostrar cantidad de items por donacion
-        System.out.println("Donacion 1: "
-            + donacion1.cantidadItemsDonacion() + " items");
+        donador.agregarDonacion(d1);
+        donador.agregarDonacion(d2);
+        donador.agregarDonacion(d3);
 
-        System.out.println("Donacion 2: "
-            + donacion2.cantidadItemsDonacion() + " items");
+        System.out.println("Donador: " + donador.getNombre());
 
-        System.out.println("Donacion 3: "
-            + donacion3.cantidadItemsDonacion() + " items");
+        for (Donacion donacion : donador.getDonaciones()) {
+            System.out.println(
+                "Donacion " + donacion.getCodigoDonacion()
+                + ": " + donacion.cantidadItemsDonacion()
+                + " items"
+            );
+        }
 
-        // Calcular y mostrar promedio
-        System.out.println("Promedio de items: "
-            + donador.promedioItems());
+        System.out.println(
+            "Promedio de items: " + donador.promedioItems()
+        );
     }
 }

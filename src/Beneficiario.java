@@ -7,7 +7,6 @@ public class Beneficiario extends Usuario {
     private String direccion;
     private final Catalogo catalogo;
     private final List<Solicitud> solicitudes;
-    private Solicitud solicitud;
 
     public Beneficiario(int id, String nombre, String contacto,
                         String direccion, Catalogo catalogo) {
@@ -17,7 +16,6 @@ public class Beneficiario extends Usuario {
         this.direccion = direccion;
         this.catalogo = Objects.requireNonNull(catalogo);
         this.solicitudes = new ArrayList<>();
-        this.solicitud = null;
     }
 
     public String getDireccion() {
@@ -28,7 +26,7 @@ public class Beneficiario extends Usuario {
         return catalogo;
     }
 
-    public string anadirItem(int numSerie, int cantidad) {
+    public String anadirItem(int numSerie, int cantidad) {
 
         Item item = catalogo.encontrarItem(numSerie);
 
@@ -40,18 +38,22 @@ public class Beneficiario extends Usuario {
             throw new IllegalArgumentException("Cantidad invalida");
         }
 
-        if (solicitud == null) {
-            solicitud = new Solicitud();
-            solicitudes.add(solicitud);
+        if (solicitudes.isEmpty()) {
+            solicitudes.add(new Solicitud());
         }
 
-        solicitud.anadirLineaSolicitud(item, cantidad);
+        Solicitud solicitud = getSolicitud();
 
-        return item.nombre();
+        return solicitud.anadirLineaSolicitud(item, cantidad);
     }
 
     public Solicitud getSolicitud() {
-        return solicitud;
+
+        if (solicitudes.isEmpty()) {
+            return null;
+        }
+
+        return solicitudes.get(solicitudes.size() - 1);
     }
 
     public List<Solicitud> getSolicitudes() {

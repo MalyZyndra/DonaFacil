@@ -8,8 +8,6 @@ public class Donacion {
     private LocalDate fecha;
     private String estado;
 
-    private Donador donador;
-
     private final List<Item_Donacion> lineasDonacion;
 
     public Donacion(int codigoDonacion, LocalDate fecha,
@@ -31,14 +29,6 @@ public class Donacion {
 
     public String getEstado() {
         return estado;
-    }
-
-    public Donador getDonador() {
-        return donador;
-    }
-
-    void setDonador(Donador donador) {
-        this.donador = donador;
     }
 
     public int getCantidad() {
@@ -75,11 +65,7 @@ public class Donacion {
         return List.copyOf(items);
     }
 
-    public int totalItems() {
-        return lineasDonacion.size();
-    }
-
     public int cantidadItemsDonacion() {
-        return totalItems();
+        return lineasDonacion.size();
     }
 }

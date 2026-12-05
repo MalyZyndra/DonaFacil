@@ -26,7 +26,13 @@ public class PruebasSolicitud {
         );
 
         // Prueba 1: Crear solicitud
-        Solicitud solicitud = beneficiario.añadirItem(101, 5);
+        String nombrePrimero = beneficiario.anadirItem(101, 5);
+    Solicitud solicitud = beneficiario.getSolicitud();
+
+    verificar(
+        "Arroz".equals(nombrePrimero),
+        "Retorno correcto del nombre del primer item"
+    );
 
         verificar(
             solicitud != null,
@@ -34,7 +40,13 @@ public class PruebasSolicitud {
         );
 
         // Prueba 2: Reutilizar solicitud existente
-        Solicitud segunda = beneficiario.añadirItem(102, 3);
+        String nombreSegundo = beneficiario.anadirItem(102, 3);
+    Solicitud segunda = beneficiario.getSolicitud();
+
+    verificar(
+        "Leche".equals(nombreSegundo),
+        "Retorno correcto del nombre del segundo item"
+    );
 
         verificar(
             solicitud == segunda,
@@ -55,7 +67,7 @@ public class PruebasSolicitud {
 
         // Prueba 5: Item inexistente
         try {
-            beneficiario.añadirItem(999, 2);
+            beneficiario.anadirItem(999, 2);
             verificar(false, "Rechazo de item inexistente");
         } catch (IllegalArgumentException e) {
             verificar(true, "Rechazo de item inexistente");
@@ -63,7 +75,7 @@ public class PruebasSolicitud {
 
         // Prueba 6: Cantidad negativa
         try {
-            beneficiario.añadirItem(101, -3);
+            beneficiario.anadirItem(101, -3);
             verificar(false, "Rechazo de cantidad negativa");
         } catch (IllegalArgumentException e) {
             verificar(true, "Rechazo de cantidad negativa");
@@ -71,7 +83,7 @@ public class PruebasSolicitud {
 
         // Prueba 7: Cantidad cero
         try {
-            beneficiario.añadirItem(101, 0);
+            beneficiario.anadirItem(101, 0);
             verificar(false, "Rechazo de cantidad cero");
         } catch (IllegalArgumentException e) {
             verificar(true, "Rechazo de cantidad cero");
@@ -91,7 +103,7 @@ public class PruebasSolicitud {
         );
 
         try {
-            otro.añadirItem(999, 1);
+            otro.anadirItem(999, 1);
         } catch (IllegalArgumentException e) {
             // Excepcion esperada
         }
@@ -166,7 +178,7 @@ public class PruebasSolicitud {
     }
     // Comprobar que solo se consultan items del catalogo asociado
     try {
-        beneficiario.añadirItem(301, 1);
+        beneficiario.anadirItem(301, 1);
         verificar(false, "Beneficiario utiliza exclusivamente su catalogo");
     } catch (IllegalArgumentException e) {
         verificar(true, "Beneficiario utiliza exclusivamente su catalogo");

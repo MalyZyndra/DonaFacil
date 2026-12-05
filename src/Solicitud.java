@@ -23,7 +23,7 @@ public class Solicitud {
         this.donaciones = new ArrayList<>();
     }
 
-    public void añadirLineaSolicitud(Item item, int cantidad) {
+    public String anadirLineaSolicitud(Item item, int cantidad) {
 
         Item_Solicitud ls = new Item_Solicitud(item, cantidad);
 
@@ -31,7 +31,7 @@ public class Solicitud {
 
         lineasSolicitud.add(ls);
 
-        System.out.println("Item añadido: " + nombre);
+        return nombre;
     }
 
     public int getId() {

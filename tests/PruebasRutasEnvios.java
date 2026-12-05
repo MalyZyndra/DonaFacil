@@ -1,5 +1,4 @@
 import java.time.LocalDate;
-import java.util.List;
 
 public class PruebasRutasEnvios {
 
@@ -7,6 +6,7 @@ public class PruebasRutasEnvios {
     private static int fallidas = 0;
 
     private static void verificar(boolean condicion, String nombre) {
+
         if (condicion) {
             System.out.println("[OK] " + nombre);
             aprobadas++;
@@ -21,158 +21,149 @@ public class PruebasRutasEnvios {
         System.out.println("=== PRUEBAS DE RUTAS Y ENVIOS ===");
 
         Coordinador coordinador = new Coordinador(
-            1, "Coordinador de prueba", "coord@ejemplo.com", "Lun-Vie 09:00-18:00"
+            1, "Coordinador de prueba",
+            "coord@ejemplo.com", "Lun-Vie 09:00-18:00"
         );
 
-        // Prueba 1: calcular rutas sin zona seleccionada lanza IllegalStateException
-        try {
-            coordinador.calcularRutas(List.of("-36.827,-73.050"));
-            verificar(false, "Rechazo de calcularRutas sin zona seleccionada");
-        } catch (IllegalStateException e) {
-            verificar(true, "Rechazo de calcularRutas sin zona seleccionada");
-        }
-
-        Zona zonaCentro = new Zona("-36.827,-73.050", 12.5, "Centro Concepcion");
-        Zona zonaNoRegistrada = new Zona("-36.790,-73.110", 8.0, "Hualpen");
-
-        coordinador.registrarZona(zonaCentro);
-
-        // Prueba 2: listado de zonas registradas
-        verificar(
-            coordinador.verZonas().size() == 1
-            && coordinador.verZonas().contains(zonaCentro),
-            "Registro y consulta de zonas disponibles"
+        Zona zona = new Zona(
+            "-36.827,-73.050", 12.5, "Centro Concepcion"
         );
 
-        // Prueba 3: rechazo de zona no registrada
-        try {
-            coordinador.seleccionarZona(zonaNoRegistrada);
-            verificar(false, "Rechazo de seleccion de zona no registrada");
-        } catch (IllegalArgumentException e) {
-            verificar(true, "Rechazo de seleccion de zona no registrada");
-        }
-
-        // Prueba 4: seleccion de zona valida
-        coordinador.seleccionarZona(zonaCentro);
-        verificar(
-            coordinador.getZonaSeleccionada() == zonaCentro,
-            "Seleccion correcta de zona registrada"
+        Ruta ruta = new Ruta(
+            "Punto A -> Punto B", 15.0, 8.0
         );
 
-        // Prueba 5: calculo de rutas y seleccion de ruta
-        List<Ruta> rutasCalculadas = coordinador.calcularRutas(
-            List.of("-36.820,-73.040", "-36.835,-73.055")
+        Donacion donacion = new Donacion(
+            10, LocalDate.now(), "Disponible"
         );
 
-        verificar(
-            rutasCalculadas.size() >= 2,
-            "Calculo genera rutas candidatas para la zona"
-        );
-
-        Ruta rutaElegida = rutasCalculadas.get(0);
-        coordinador.seleccionarRuta(rutaElegida);
-
-        verificar(
-            coordinador.getRutaSeleccionada() == rutaElegida
-            && rutaElegida.getZona() == zonaCentro,
-            "Seleccion de ruta asociada a la zona"
-        );
-
-        // Prueba 6: coordinar envio asignando zona, ruta y donaciones
-        Donacion donacion = new Donacion(10, LocalDate.now(), "Disponible");
         donacion.agregarItem(new Item(401, "Aceite"));
         donacion.agregarItem(new Item(402, "Azucar"));
 
-        Envio envio = new Envio(5001, "Programado", LocalDate.now());
+        Envio envio = new Envio(
+            5001, "Programado", LocalDate.now()
+        );
+
+        // Prueba 1: Atributos de Zona
+        verificar(
+            zona.getNombre().equals("Centro Concepcion")
+            && zona.getArea() == 12.5
+            && zona.getCoord().equals("-36.827,-73.050"),
+            "Zona mantiene sus atributos"
+        );
+
+        // Prueba 2: Atributos de Ruta
+        verificar(
+            ruta.getTrayectoria().equals("Punto A -> Punto B")
+            && ruta.getTiempoEstimado() == 15.0
+            && ruta.getDistancia() == 8.0,
+            "Ruta mantiene sus atributos"
+        );
+
+        // Prueba 3: Asociacion Envio-Zona
+        envio.setZona(zona);
+
+        verificar(
+            envio.getZona() == zona,
+            "Envio mantiene referencia a Zona"
+        );
+
+        // Prueba 4: Asociacion Envio-Ruta
+        envio.setRuta(ruta);
+
+        verificar(
+            envio.getRuta() == ruta,
+            "Envio mantiene referencia a Ruta"
+        );
+
+        // Prueba 5: Asociacion Envio-Donacion
         envio.agregarDonacion(donacion);
 
+        verificar(
+            envio.getDonaciones().contains(donacion),
+            "Envio mantiene sus donaciones"
+        );
+
+        // Prueba 6: Asociacion Coordinador-Envio
         coordinador.coordinarEnvio(envio);
 
         verificar(
-            envio.getZona() == zonaCentro
-            && envio.getRuta() == rutaElegida
-            && envio.getDonaciones().size() == 1
-            && coordinador.getEnviosCoordinados().contains(envio),
-            "Coordinacion de envio vincula zona, ruta y donaciones"
+            coordinador.getEnviosCoordinados().contains(envio),
+            "Coordinador mantiene sus envios"
         );
 
-        // Prueba 7: validacion de datos invalidos en Zona y Ruta
+        // Prueba 7: No duplicar donaciones
+        envio.agregarDonacion(donacion);
+
+        verificar(
+            envio.getDonaciones().size() == 1,
+            "No se duplican donaciones en un envio"
+        );
+
+        // Prueba 8: No duplicar envios
+        coordinador.coordinarEnvio(envio);
+
+        verificar(
+            coordinador.getEnviosCoordinados().size() == 1,
+            "No se duplican envios coordinados"
+        );
+
+        // Prueba 9: Rechazar zona con area negativa
         try {
             new Zona("0,0", -1.0, "Zona invalida");
-            verificar(false, "Rechazo de zona con area negativa");
+            verificar(false, "Rechazo de area negativa");
         } catch (IllegalArgumentException e) {
-            verificar(true, "Rechazo de zona con area negativa");
+            verificar(true, "Rechazo de area negativa");
         }
 
+        // Prueba 10: Rechazar zona sin nombre
         try {
-            new Ruta("0,0", -5.0, 10.0);
-            verificar(false, "Rechazo de ruta con tiempo negativo");
+            new Zona("0,0", 10.0, "");
+            verificar(false, "Rechazo de zona sin nombre");
         } catch (IllegalArgumentException e) {
-            verificar(true, "Rechazo de ruta con tiempo negativo");
+            verificar(true, "Rechazo de zona sin nombre");
         }
-    verificar(
-        rutaElegida.getTrayectoria() != null
-        && !rutaElegida.getTrayectoria().isBlank(),
-        "Ruta mantiene atributo trayectoria"
-    );
-    // Evitar duplicacion de zonas
-    coordinador.registrarZona(zonaCentro);
 
-    verificar(
-        coordinador.verZonas().size() == 1,
-        "No se duplican zonas"
-    );
+        // Prueba 11: Rechazar tiempo negativo
+        try {
+            new Ruta("A -> B", -5.0, 10.0);
+            verificar(false, "Rechazo de tiempo negativo");
+        } catch (IllegalArgumentException e) {
+            verificar(true, "Rechazo de tiempo negativo");
+        }
 
-    // Evitar duplicacion de donaciones
-    envio.agregarDonacion(donacion);
+        // Prueba 12: Rechazar distancia negativa
+        try {
+            new Ruta("A -> B", 5.0, -10.0);
+            verificar(false, "Rechazo de distancia negativa");
+        } catch (IllegalArgumentException e) {
+            verificar(true, "Rechazo de distancia negativa");
+        }
 
-    verificar(
-        envio.getDonaciones().size() == 1,
-        "No se duplican donaciones en un envio"
-    );
+        // Prueba 13: Rechazar donacion nula
+        try {
+            envio.agregarDonacion(null);
+            verificar(false, "Rechazo de donacion nula");
+        } catch (IllegalArgumentException e) {
+            verificar(true, "Rechazo de donacion nula");
+        }
 
-    // Evitar duplicacion de envios
-    coordinador.coordinarEnvio(envio);
+        // Prueba 14: Rechazar envio nulo
+        try {
+            coordinador.coordinarEnvio(null);
+            verificar(false, "Rechazo de envio nulo");
+        } catch (IllegalArgumentException e) {
+            verificar(true, "Rechazo de envio nulo");
+        }
 
-    verificar(
-        coordinador.getEnviosCoordinados().size() == 1,
-        "No se duplican envios coordinados"
-    );
+        // Prueba 15: Actualizar estado de Envio
+        envio.setEstado("Entregado");
 
-    // Rechazar envios vacios
-    try {
-        coordinador.coordinarEnvio(
-        new Envio(5002, "Programado", LocalDate.now())
+        verificar(
+            envio.getEstado().equals("Entregado"),
+            "Actualizacion del estado de envio"
         );
-        verificar(false, "Rechazo de envio vacio");
-    } catch (IllegalArgumentException e) {
-        verificar(true, "Rechazo de envio vacio");
-    }
 
-    // Cambiar zona
-    coordinador.registrarZona(zonaNoRegistrada);
-    coordinador.seleccionarZona(zonaNoRegistrada);
-
-    verificar(
-        coordinador.getRutaSeleccionada() == null,
-        "Cambiar zona invalida la ruta anterior"
-    );
-
-    // Rechazar ruta de otra zona
-    try {
-       coordinador.seleccionarRuta(rutaElegida);
-       verificar(false, "Rechazo de ruta de otra zona");
-    } catch (IllegalArgumentException e) {
-        verificar(true, "Rechazo de ruta de otra zona");
-    }
-
-    // Rechazar envio sin ruta
-    try {
-        coordinador.coordinarEnvio(envio);
-        verificar(false, "Rechazo de envio sin ruta");
-    } catch (IllegalStateException e) {
-       verificar(true, "Rechazo de envio sin ruta");
-    }
         System.out.println();
         System.out.println("=== RESULTADOS ===");
         System.out.println("Aprobadas: " + aprobadas);

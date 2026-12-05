@@ -43,18 +43,8 @@ public class Donador extends Usuario {
             throw new IllegalArgumentException("Donacion inexistente");
         }
 
-        if (donacion.getDonador() != null
-                && donacion.getDonador() != this) {
-
-            throw new IllegalArgumentException(
-                "La donacion pertenece a otro donador"
-            );
-        }
-
         if (!donaciones.contains(donacion)) {
-
             donaciones.add(donacion);
-            donacion.setDonador(this);
         }
     }
 
