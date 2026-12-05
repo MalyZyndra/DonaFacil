@@ -36,6 +36,7 @@ El donador recorre sus donaciones, obtiene el número de líneas de ítems de ca
 - src/: clases del modelo y programa principal.
 - tests/: pruebas funcionales.
 - out/: archivos compilados, excluidos del repositorio.
+- modelos/: archivos UML usados en el informe
 
 ## Requisitos
 
